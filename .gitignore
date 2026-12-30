@@ -1,0 +1,7 @@
+# This repository is PUBLIC and GitHub Pages publishes website/.
+# Everything else in this folder (bank, IRS, contacts, notes) stays off GitHub.
+/*
+!/.gitignore
+!/.github/
+!/website/
+website/**/*.md

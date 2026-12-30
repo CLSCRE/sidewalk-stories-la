@@ -10,9 +10,6 @@ window.SSLA_PANEL_CONFIG = {
   // Optional: Google Apps Script / Make.com / n8n webhook that accepts JSON POST.
   webhookUrl: "",
 
-  // Backup Google Form (always available)
-  googleFormUrl: "https://docs.google.com/forms/d/1JMVj2oDDDO1RTxgYqG8_KZ1rADkjvbi8vvEiVhZUK6c/viewform",
-
   // Admin unlock PIN for /app/admin.html (change this)
   adminPin: "sidewalk2026",
 

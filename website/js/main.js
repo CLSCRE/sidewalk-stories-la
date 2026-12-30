@@ -65,24 +65,48 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Donation button feedback and selection state
+    // Giving: open the payment link if one is set, otherwise offer a prefilled email
+    const giving = window.SSLA_DONATE_CONFIG || { links: {} };
+    const giveEmail = giving.email || 'trevor@sidewalkstoriesla.org';
+    let givePanel = null;
+    const onlineGiving = Object.values(giving.links || {}).some(function(l) { return l.indexOf('https://') === 0; });
+    document.querySelectorAll('[data-giving]').forEach(function(el) {
+        el.hidden = (el.getAttribute('data-giving') === 'online') !== onlineGiving;
+    });
     donateButtons.forEach(function(btn) {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
             donateButtons.forEach(function(b) { b.setAttribute('aria-pressed', 'false'); });
             btn.setAttribute('aria-pressed', 'true');
-            const amount = btn.getAttribute('data-amount') || btn.textContent.split('\n')[0];
-            alert('Thank you for your interest in donating ' + amount + '!\n\nWe are setting up our donation processor. Please email trevor@sidewalkstoriesla.org with your preferred amount and we will send you a secure payment link.');
-        });
-    });
-
-    // Form submission handling (placeholder)
-    const forms = document.querySelectorAll('form');
-    forms.forEach(function(form) {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thank you for reaching out!\n\nWe have received your message and will respond within 48 hours. In the meantime, feel free to email us directly at trevor@sidewalkstoriesla.org.');
-            form.reset();
+            const amount = btn.getAttribute('data-amount');
+            const link = (giving.links || {})[amount] || '';
+            const other = amount === 'other';
+            const gift = other ? 'a gift' : amount;
+            if (!givePanel) {
+                givePanel = document.createElement('div');
+                givePanel.className = 'give-panel';
+                givePanel.setAttribute('role', 'status');
+                btn.closest('.donate-amounts').insertAdjacentElement('afterend', givePanel);
+            }
+            givePanel.textContent = '';
+            const note = document.createElement('p');
+            const action = document.createElement('a');
+            action.className = 'btn btn-primary';
+            if (link.indexOf('https://') === 0) {
+                note.textContent = 'Thank you. Your ' + (other ? '' : amount + ' ') + 'gift is completed on our payment provider\'s secure page.';
+                action.href = link;
+                action.target = '_blank';
+                action.rel = 'noopener';
+                action.textContent = other ? 'Choose your amount' : 'Give ' + amount + ' now';
+            } else {
+                note.textContent = 'Thank you. Online payment is not set up yet, so nothing has been charged. Send us this short email and we will reply with how to give ' + gift + '. Our address: ' + giveEmail;
+                action.href = 'mailto:' + giveEmail +
+                    '?subject=' + encodeURIComponent('I would like to give ' + gift) +
+                    '&body=' + encodeURIComponent('Hi Trevor,\n\nI would like to give ' + gift + ' to Sidewalk Stories LA. Please send me the details.\n\nMy name: ');
+                action.textContent = other ? 'Email my pledge' : 'Email my ' + amount + ' pledge';
+            }
+            givePanel.appendChild(note);
+            givePanel.appendChild(action);
         });
     });
 

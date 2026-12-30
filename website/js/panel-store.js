@@ -139,6 +139,46 @@
     }
   }
 
+  function mailtoLink(report) {
+    const to = cfg().notifyEmail || "trevor@sidewalkstoriesla.org";
+    const lines = [
+      "New panel report " + report.id,
+      "",
+      "Location: " + (report.address || "not given"),
+      report.lat != null ? "Map: https://www.openstreetmap.org/?mlat=" + report.lat + "&mlon=" + report.lng + "#map=19/" + report.lat + "/" + report.lng : "",
+      "Neighborhood: " + (report.neighborhood || ""),
+      "Problem: " + (report.damage || ""),
+      "Notes: " + (report.notes || "").slice(0, 600),
+      "",
+      "From: " + report.name + " (" + report.email + (report.phone ? ", " + report.phone : "") + ")",
+      report.photoDataUrl ? "\n(Please attach your photo to this email before sending.)" : ""
+    ];
+    return "mailto:" + to +
+      "?subject=" + encodeURIComponent("Panel report: " + (report.address || report.id)) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  // Tells the visitor the truth: sent by the cloud endpoint, or one more tap to email it.
+  function showDelivery(box, report) {
+    const r = report.remote || {};
+    box.textContent = "";
+    const note = document.createElement("p");
+    box.appendChild(note);
+    if ((r.formspree && r.formspree.ok) || (r.webhook && r.webhook.ok)) {
+      note.textContent = "Thank you. Your report was sent to our team.";
+      return;
+    }
+    note.textContent = "One more step: your report has not reached us yet. Tap Email this report, then press send in your email app." +
+      (report.photoDataUrl ? " Attach your photo to that email." : "") +
+      " No email app? Write to " + (cfg().notifyEmail || "trevor@sidewalkstoriesla.org") + ".";
+    const send = document.createElement("a");
+    send.href = mailtoLink(report);
+    send.textContent = "Email this report";
+    send.className = "btn btn-primary report-send";
+    send.style.cssText = "display:inline-block;margin-top:10px;color:#fff;background:#E07B3A;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none";
+    box.appendChild(send);
+  }
+
   async function postRemote(report) {
     const c = cfg();
     const results = { formspree: null, webhook: null };
@@ -254,6 +294,8 @@
     clearAll,
     exportJson,
     exportCsv,
+    mailtoLink,
+    showDelivery,
     compressImage,
     reverseGeocode,
     submit,

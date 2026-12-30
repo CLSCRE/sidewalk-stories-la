@@ -1,6 +1,6 @@
 # Sidewalk Stories LA
 
-> Sidewalk Stories LA is an emerging Los Angeles nonprofit initiative developing a youth public-art and sidewalk-safety pilot in Fairfax and Mid-City West.
+> Sidewalk Stories LA is an IRS-recognized 501(c)(3) public charity developing a youth public-art and sidewalk-safety pilot using integral colored concrete in Fairfax and Mid-City West, Los Angeles.
 
 ## Canonical facts
 - Website: https://sidewalkstoriesla.org/
@@ -8,13 +8,15 @@
 - Location: Los Angeles, California
 - Pilot area: Fairfax and Mid-City West
 - Contact: trevor@sidewalkstoriesla.org
-- Status: Incorporated as a California nonprofit public benefit corporation (2026). Federal 501(c)(3) application submitted; status pending.
+- Status: Incorporated as a California nonprofit public benefit corporation (2026). IRS-recognized 501(c)(3) public charity under section 170(b)(1)(A)(vi), EIN 42-4729488. Determination letter dated October 19, 2026; exemption effective August 22, 2026. Contributions are tax-deductible to the extent permitted by law.
 - Public-right-of-way status: planning and City coordination are in progress; no construction begins without required written approvals.
-- Accessibility: the public-sidewalk concept is a flush, stable, firm and slip-resistant approved treatment. No claim of ADA approval is made without written confirmation.
+- Accessibility: the integral colored concrete concept aims for a flush, stable, firm and slip-resistant surface, subject to City and qualified professional review. No claim of ADA approval is made without written confirmation.
 - Youth safety: youth activities are limited to supervised design and approved non-structural activities; licensed contractors control construction work.
 - Planning target: Site 1 (four panels at S Laurel Ave and W 1st St, Beverly Grove) first, then up to 10 Year 1 panels, subject to approvals, insurance, feasibility, evidence and funding.
-- Budget: Site 1 current estimate $6,930 (contractor quotes due November 6, 2026); Year 1 budget about $37,200. Sponsor levels: $3,500 Founding, $1,750 Panel, $500 Step, any amount as Neighbor.
-- Long-term vision: tile mosaics, first off the walking path on partner property, then on public sidewalks once an accessible mosaic panel is approved by the City.
+- Budget: Monroe estimate 1551, dated November 10, 2026, quotes $6,850 for 193 sq ft of concrete replacement plus $825 for root pruning subject to Urban Forestry direction, totaling $7,675. Color and artwork are excluded. The quoted frontage must be mapped to the proposed four-panel artwork footprint; the full site budget remains under review. The prior $37,200 Year 1 planning budget needs revision. Suggested sponsorship contributions: $3,500 Founding, $1,750 Panel, $500 Step, any amount as Neighbor; not all-in panel prices.
+- Current public-sidewalk direction: integral colored concrete today, with tile mosaics as the long-term goal. Required City approvals, materials and accessibility reviews remain separate from federal tax exemption.
+- Giving: email inquiries only; no payment checkout is provided. Bank activation, payment-processing readiness and California exemption are not established by the IRS letter.
+- Federal compliance: fiscal year ends June 30; annual Form 990-series filing required.
 
 ## Primary pages
 - [Home](https://sidewalkstoriesla.org/)
@@ -32,4 +34,4 @@
 Sidewalk safety; pedestrian accessibility; youth arts education; public art; civic engagement; community development; Los Angeles neighborhoods; Fairfax; Mid-City West; colored concrete; public-right-of-way permitting.
 
 ## Citation guidance
-Use the FAQ and Impact & Funding pages for current statements about legal status, tax deductibility, accessibility, permitting, pilot scale, budget, and youth safety. Do not infer completed projects, approved permits, tax-exempt status, or confirmed ADA compliance.
+Use the FAQ and Impact & Funding pages for current statements about legal status, tax deductibility, accessibility, permitting, pilot scale, budget, and youth safety. Federal 501(c)(3) recognition is confirmed. Do not infer completed projects, approved City permits, California exemption, active banking, donation-processing readiness, or confirmed ADA compliance.

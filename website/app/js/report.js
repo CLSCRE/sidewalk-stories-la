@@ -114,15 +114,8 @@
       photoDataUrl: photoDataUrl,
       source: 'app-report'
     }).then(function (report) {
-      var msg = 'Saved ' + report.id + ' on this device.';
-      var cfg = window.SSLA_PANEL_CONFIG || {};
-      if (report.remote) {
-        var ok = (report.remote.formspree && report.remote.formspree.ok) || (report.remote.webhook && report.remote.webhook.ok);
-        if (ok) msg += ' Cloud copy sent.';
-        else if (cfg.formspreeEndpoint || cfg.webhookUrl) msg += ' Cloud failed; local OK.';
-        else msg += ' Local only.';
-      }
-      setStatus('ok', msg);
+      setStatus('ok', '');
+      store.showDelivery(statusEl, report);
       form.reset();
       photoDataUrl = null;
       preview.style.display = 'none';

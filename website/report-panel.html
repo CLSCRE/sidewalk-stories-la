@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/jpeg" href="images/logo-signature.jpg">
 <title>Report a Cracked Panel | Sidewalk Stories LA</title>
-<meta name="description" content="Report a cracked sidewalk panel in Los Angeles. Photo, map pin, send.">
+<meta name="description" content="Report damaged sidewalk panels to Sidewalk Stories LA, an IRS-recognized 501(c)(3) public charity planning a Los Angeles youth public-art pilot.">
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<link rel="stylesheet" href="css/style.css?v=20261024">
+<link rel="stylesheet" href="css/style.css?v=20261229">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://sidewalkstoriesla.org/report-panel.html">
 <link rel="manifest" href="app/manifest.webmanifest">
@@ -47,6 +47,9 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "legalName": "Sidewalk Stories LA",
+  "taxID": "42-4729488",
+  "nonprofitStatus": "https://schema.org/Nonprofit501c3",
   "@id": "https://sidewalkstoriesla.org/#organization",
   "name": "Sidewalk Stories LA",
   "alternateName": "Sidewalk Stories",
@@ -56,7 +59,7 @@
     "url": "https://sidewalkstoriesla.org/images/og-image.jpg"
   },
   "email": "trevor@sidewalkstoriesla.org",
-  "description": "Sidewalk Stories LA is an emerging Los Angeles nonprofit initiative developing a youth public-art and sidewalk-safety pilot in Fairfax and Mid-City West.",
+  "description": "Sidewalk Stories LA is an IRS-recognized 501(c)(3) public charity developing a youth public-art and sidewalk-safety pilot using integral colored concrete in Fairfax and Mid-City West, Los Angeles.",
   "founder": {
     "@type": "Person",
     "name": "Trevor Damyan",
@@ -99,18 +102,20 @@
 <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
 <ul class="nav-menu" id="nav-menu">
                 <li><a href="about.html">About</a></li>
-                <li><a href="founder.html">Founder</a></li>
                 <li><a href="program.html">Program</a></li>
                 <li><a href="impact.html">Impact</a></li>
                 <li><a href="contact.html">Get Involved</a></li>
                 <li><a href="report-panel.html" aria-current="page">Report a Panel</a></li>
                 <li><a href="faq.html">FAQ</a></li>
-                <li><a href="contact.html#donate" class="btn btn-primary">Donate</a></li>
-            </ul></div></nav>
+            </ul>
+            <div class="nav-actions">
+                <a href="contact.html#donate" class="btn btn-primary nav-donate">Donate</a>
+                <a href="contact.html#donate" class="nav-qr" aria-label="Scan to donate"><img src="images/donate-qr.png" alt="QR code to the donation section" width="52" height="52"><span>Scan to donate</span></a>
+            </div></div></nav>
 <header class="page-header"><div class="container">
 <span class="section-label">Help Us Find Panels</span>
 <h1>Report a Cracked Panel</h1>
-<p class="report-intro">Snap a photo, pin the spot on the map, and send it in. Reports save on this device for the team map. Connect Formspree or a webhook later to email copies.</p>
+<p class="report-intro">Snap a photo, pin the spot on the map, then email it to us with one tap.</p>
 </div></header>
 <section class="content-section"><div class="container"><div class="report-layout">
 <form class="report-form" id="panel-report-form" novalidate>
@@ -147,9 +152,9 @@
 <input id="photo" name="photo" type="file" accept="image/*" capture="environment">
 <p class="hint" style="margin-top:8px">Phone camera works best. We compress the image on your device.</p></div>
 <img id="photo-preview" alt="Preview of uploaded panel photo"></div>
-<button type="submit" class="btn btn-primary btn-large" id="btn-submit" style="width:100%">Submit panel report</button>
+<button type="submit" class="btn btn-primary btn-large" id="btn-submit" style="width:100%">Prepare my report</button>
 <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-<p class="legacy-link">Prefer Google Forms? <a id="google-form-link" href="https://docs.google.com/forms/d/1JMVj2oDDDO1RTxgYqG8_KZ1rADkjvbi8vvEiVhZUK6c/viewform" target="_blank" rel="noopener">Open the backup form</a> | <a href="app/">Open panel map app</a></p>
+<p class="legacy-link"><a href="app/">Open panel map app</a></p>
 </form>
 <aside class="report-side">
 <h3 style="margin-bottom:12px">Why this matters</h3><ul class="side-list">
@@ -161,14 +166,15 @@
 <h3 style="margin-bottom:8px">On this phone</h3>
 <p id="local-count" style="color:#666;font-size:.95rem">Loading local reports...</p>
 <p style="margin-top:14px"><a class="btn-secondary" href="app/admin.html" style="display:inline-block;text-decoration:none">Open admin triage</a></p>
-<p style="font-size:.8rem;color:#666;margin-top:16px">Reports are stored in this browser first. Add Formspree or a webhook in <code>js/panel-config.js</code> to email copies to the cloud.</p>
+<p style="font-size:.8rem;color:#666;margin-top:16px">A copy stays in this browser. We only receive a report once you send the email.</p>
 </aside></div></div></section>
 <footer class="footer"><div class="container"><div class="footer-bottom">
-<img src="images/georgi-and-judi.png" alt="Georgi and Judi, the Sidewalk Stories corgis" class="footer-corgis" width="120" height="43"><p>&copy; 2026 Sidewalk Stories LA. A California nonprofit public benefit corporation, EIN 42-4729488. Federal 501(c)(3) status pending.</p>
+<img src="images/georgi-and-judi.png" alt="Georgi and Judi, the Sidewalk Stories corgis" class="footer-corgis" width="120" height="43"><p>&copy; 2026 Sidewalk Stories LA. A California nonprofit public benefit corporation, EIN 42-4729488. An IRS-recognized 501(c)(3) public charity. Contributions are tax-deductible to the extent permitted by law.</p>
 </div></div></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="js/panel-config.js"></script>
 <script src="js/panel-store.js"></script>
-<script src="js/main.js?v=20261014"></script>
+<script src="js/main.js?v=20261229"></script>
 <script src="js/report-panel.js"></script>
+<script src="js/corgis.js?v=20261223" defer></script>
 </body></html>

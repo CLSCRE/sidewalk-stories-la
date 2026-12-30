@@ -1,4 +1,4 @@
-const CACHE = 'ssla-panel-v1';
+const CACHE = 'ssla-panel-v3-20261223';
 const ASSETS = [
   './',
   './index.html',

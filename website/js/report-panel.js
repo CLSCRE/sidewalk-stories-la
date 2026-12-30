@@ -16,7 +16,6 @@
   const photoInput = el('photo');
   const preview = el('photo-preview');
   const localCount = el('local-count');
-  const googleLink = el('google-form-link');
   const btnLocate = el('btn-locate');
   const btnClear = el('btn-clear-pin');
   const btnSubmit = el('btn-submit');
@@ -79,8 +78,6 @@
     });
     setTimeout(function () { map.invalidateSize(); }, 200);
   }
-
-  if (googleLink && cfg.googleFormUrl) googleLink.href = cfg.googleFormUrl;
 
   if (addressInput) {
     addressInput.addEventListener('input', function () {
@@ -153,14 +150,8 @@
         photoDataUrl: photoDataUrl,
         source: 'report-panel'
       });
-      let msg = 'Saved report ' + report.id + ' on this device.';
-      if (report.remote) {
-        const ok = (report.remote.formspree && report.remote.formspree.ok) || (report.remote.webhook && report.remote.webhook.ok);
-        if (ok) msg += ' Cloud copy sent.';
-        else if (cfg.formspreeEndpoint || cfg.webhookUrl) msg += ' Cloud copy failed - still saved locally.';
-        else msg += ' (Local only - add Formspree/webhook in js/panel-config.js to email copies.)';
-      }
-      setStatus('ok', msg);
+      status.className = 'form-status ok';
+      store.showDelivery(status, report);
       form.reset();
       photoDataUrl = null;
       preview.style.display = 'none';
